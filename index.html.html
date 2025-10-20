@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LearnOnline — Онлайн курсы</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 40px;
+      position: relative;
+    }
+
+    /* === ФОН С УЗОРОМ === */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 25, 174, 0.04) 0%, transparent 15%),
+        radial-gradient(circle at 90% 80%, rgba(255, 145, 166, 0.05) 0%, transparent 20%),
+        linear-gradient(135deg, #ffdfdf, #ffdf9f);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* === ХЕДЕР === */
+    header {
+      background: linear-gradient(90deg, #ff19ae, #ff3f7a);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 4px 15px rgba(255, 25, 174, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.2rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      text-shadow: 0 0 8px white;
+    }
+
+    /* === НЕОНОВЫЙ ТЕКСТ === */
+    .neon {
+      color: #ff19ae;
+      text-shadow: 0 0 8px rgba(255, 25, 174, 0.6);
+    }
+
+    /* === HERO === */
+    .hero {
+      background: white;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      margin: 2.5rem 0;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 145, 166, 0.3);
+      border: 1px solid #ffe0e9;
+    }
+
+    /* === WHY US === */
+    .why-us {
+      margin: 3rem 0;
+    }
+
+    .why-us h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(255, 166, 166, 0.25);
+      border: 1px solid #ffe0e9;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-card h3 {
+      margin: 0.8rem 0;
+      color: #ff19ae;
+    }
+
+    /* === КУРСЫ === */
+    .courses {
+      margin: 3rem 0;
+    }
+
+    .courses h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .course-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(255, 166, 166, 0.25);
+      border: 1px solid #ffe0e9;
+      position: relative;
+    }
+
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #ff19ae, #ff91a6);
+    }
+
+    .course-card h3 {
+      color: #ff19ae;
+      margin-bottom: 0.8rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #d1005b;
+      font-size: 1.2rem;
+    }
+
+    /* === СТРАНИЦЫ КУРСОВ === */
+    .course-page {
+      display: none;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(255, 145, 166, 0.3);
+      border: 1px solid #ffe0e9;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      padding: 0.6rem 1.4rem;
+      background: linear-gradient(90deg, #ff3f7a, #ff19ae);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    /* === КНОПКИ === */
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      background: linear-gradient(90deg, white, #ff91a6);
+      border: 2px solid #ff91a6;
+      border-radius: 50px;
+      color: #333;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(255, 145, 166, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(255, 145, 166, 0.5);
+    }
+
+    .btn-neon {
+      box-shadow: 0 0 10px rgba(255, 25, 174, 0.4);
+      border-color: #ff19ae;
+    }
+
+    .btn-neon:hover {
+      box-shadow: 0 0 18px rgba(255, 25, 174, 0.7);
+    }
+
+    .btn-buy {
+      background: linear-gradient(90deg, #ff19ae, #ff3f7a);
+      color: white !important;
+      border-color: #ff19ae;
+    }
+
+    /* === ПРОФИЛЬ === */
+    #profile-page {
+      display: none;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      margin: 2rem auto;
+      max-width: 800px;
+      box-shadow: 0 10px 30px rgba(255, 25, 174, 0.15);
+      border: 1px solid #ffe0e9;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .profile-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff19ae, #ff91a6);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.4rem;
+    }
+
+    /* === МОДАЛЬНОЕ ОКНО === */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 450px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    /* === ФУТЕР === */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #ff19ae;
+      margin-top: 3rem;
+      font-weight: 600;
+    }
+
+    /* === АДАПТИВНОСТЬ === */
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+      nav a { margin-left: 0; }
+      .course-meta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>LearnOnline</h1>
+      <nav>
+        <a href="#" onclick="showHome()">Главная</a>
+        <a href="#" onclick="showCourses()">Курсы</a>
+        <a href="#" id="profileLink" onclick="showProfile()" style="display:none;">Мой профиль</a>
+        <a href="#" onclick="openModal('registerModal')">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Главная секция -->
+    <section id="home-section">
+      <section class="hero">
+        <h2 class="neon">Освойте востребованные навыки онлайн</h2>
+        <p>Профессиональные курсы от экспертов индустрии. Обучайтесь в удобное время и в любом месте.</p>
+        <a href="#" class="btn btn-neon" onclick="showCourses()">Начать обучение</a>
+      </section>
+
+      <section class="why-us">
+        <h2 class="neon">Почему выбирают именно нас?</h2>
+        <div class="features">
+          <div class="feature-card">
+            <h3 class="neon">Эксперты-преподаватели</h3>
+            <p>Все курсы ведут практикующие специалисты с 5+ лет опыта.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="neon">Гибкий график</h3>
+            <p>Учитесь в любое время — материалы доступны 24/7.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="neon">Сертификат</h3>
+            <p>Получите официальный сертификат по окончании курса.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="neon">Поддержка</h3>
+            <p>Личный наставник и чат с преподавателем на весь курс.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="courses" id="courses-section">
+        <h2 class="neon">Популярные курсы</h2>
+        <div class="course-grid">
+          <!-- Курс 1 -->
+          <div class="course-card">
+            <h3 class="neon">Веб-разработка с нуля</h3>
+            <p>HTML, CSS, JavaScript, React, Node.js</p>
+            <div class="course-meta">
+              <span class="price">9 990 ₽</span>
+              <a href="#" class="btn btn-buy" onclick="openModal('buyModal', 'Веб-разработка с нуля')">Купить</a>
+            </div>
+            <a href="#" class="btn" style="margin-top:0.8rem; text-align:center;" onclick="showCoursePage('web')">Описание курса</a>
+          </div>
+
+          <!-- Курс 2 -->
+          <div class="course-card">
+            <h3 class="neon">Python: от новичка до Data Scientist</h3>
+            <p>Анализ данных, машинное обучение, автоматизация</p>
+            <div class="course-meta">
+              <span class="price">12 500 ₽</span>
+              <a href="#" class="btn btn-buy" onclick="openModal('buyModal', 'Python: от новичка до Data Scientist')">Купить</a>
+            </div>
+            <a href="#" class="btn" style="margin-top:0.8rem; text-align:center;" onclick="showCoursePage('python')">Описание курса</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Страницы курсов -->
+    <section id="course-web" class="course-page">
+      <a href="#" class="back-btn" onclick="showCourses()">← Назад к курсам</a>
+      <h2 class="neon">Веб-разработка с нуля</h2>
+      <p>Полный курс по созданию современных веб-сайтов и приложений. От основ HTML/CSS до продвинутого JavaScript и фреймворков.</p>
+      <h3>Что вы изучите:</h3>
+      <ul>
+        <li>HTML5 и семантическая вёрстка</li>
+        <li>CSS3, Flexbox, Grid, адаптивность</li>
+        <li>JavaScript: DOM, события, асинхронность</li>
+        <li>React: компоненты, хуки, маршрутизация</li>
+        <li>Node.js и REST API</li>
+        <li>Финальный проект: полноценный веб-сервис</li>
+      </ul>
+      <a href="#" class="btn btn-buy" style="margin-top:1.5rem;" onclick="openModal('buyModal', 'Веб-разработка с нуля')">Купить курс</a>
+    </section>
+
+    <section id="course-python" class="course-page">
+      <a href="#" class="back-btn" onclick="showCourses()">← Назад к курсам</a>
+      <h2 class="neon">Python: от новичка до Data Scientist</h2>
+      <p>Научитесь программировать на Python, анализировать данные, строить модели машинного обучения и автоматизировать задачи.</p>
+      <h3>Что вы получите:</h3>
+      <ul>
+        <li>Уверенное владение Python</li>
+        <li>Работа с Pandas, NumPy, Matplotlib</li>
+        <li>Основы машинного обучения (scikit-learn)</li>
+        <li>Сбор и анализ данных из API и веба</li>
+        <li>Автоматизация рутинных задач</li>
+        <li>Финальный проект: прогнозирование на реальных данных</li>
+      </ul>
+      <a href="#" class="btn btn-buy" style="margin-top:1.5rem;" onclick="openModal('buyModal', 'Python: от новичка до Data Scientist')">Купить курс</a>
+    </section>
+
+    <!-- Профиль -->
+    <section id="profile-page">
+      <div class="profile-header">
+        <div class="profile-avatar" id="userAvatar">A</div>
+        <div>
+          <h2 id="userName">Имя пользователя</h2>
+          <p id="userEmail">email@example.com</p>
+        </div>
+      </div>
+      <h3 class="neon">Мои курсы</h3>
+      <p>Вы пока не записаны ни на один курс. Посетите раздел «Курсы», чтобы начать обучение!</p>
+      <h3 class="neon">Статус</h3>
+      <p>✅ Аккаунт активен</p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2025 LearnOnline. Вдохновляйся. Учись. Создавай.</p>
+  </footer>
+
+  <!-- Модальные окна -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('registerModal')">&times;</span>
+      <h3 style="color:#ff19ae; margin-bottom:1.2rem;">Регистрация</h3>
+      <form id="regForm">
+        <div class="form-group">
+          <input type="text" id="regName" placeholder="Ваше имя" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="regEmail" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="regPass" placeholder="Пароль (мин. 6 символов)" required>
+        </div>
+        <button type="submit" class="btn btn-neon" style="width:100%;">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="buyModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('buyModal')">&times;</span>
+      <h3 id="buyTitle" style="color:#ff19ae; margin-bottom:1.2rem;">Подтверждение покупки</h3>
+      <form id="buyForm">
+        <div class="form-group">
+          <input type="text" id="buyName" placeholder="Ваше имя" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="buyEmail" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+          <input type="text" id="buyCard" placeholder="Номер карты (16 цифр)" required>
+        </div>
+        <button type="submit" class="btn btn-buy" style="width:100%;">Оплатить</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Универсальные функции навигации
+    function showHome() {
+      document.getElementById('home-section').style.display = 'block';
+      document.getElementById('course-web').style.display = 'none';
+      document.getElementById('course-python').style.display = 'none';
+      document.getElementById('profile-page').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showCourses() {
+      showHome(); // сначала показываем главную
+      setTimeout(() => {
+        document.getElementById('courses-section').scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
+
+    function showProfile() {
+      document.getElementById('home-section').style.display = 'none';
+      document.getElementById('course-web').style.display = 'none';
+      document.getElementById('course-python').style.display = 'none';
+      document.getElementById('profile-page').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showCoursePage(key) {
+      document.getElementById('home-section').style.display = 'none';
+      document.getElementById('profile-page').style.display = 'none';
+      document.getElementById('course-web').style.display = 'none';
+      document.getElementById('course-python').style.display = 'none';
+      document.getElementById('course-' + key).style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(modalId, courseTitle = '') {
+      document.getElementById(modalId).style.display = 'flex';
+      if (courseTitle) {
+        document.getElementById('buyTitle').innerText = `Купить: ${courseTitle}`;
+      }
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Регистрация
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      localStorage.setItem('user', JSON.stringify({ name, email }));
+
+      document.getElementById('userName').textContent = name;
+      document.getElementById('userEmail').textContent = email;
+      document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+
+      document.getElementById('profileLink').style.display = 'inline-block';
+      document.querySelector('nav a:last-child').style.display = 'none';
+
+      closeModal('registerModal');
+      showProfile();
+      alert(`✅ Добро пожаловать, ${name}!`);
+    });
+
+    // Покупка
+    document.getElementById('buyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('buyTitle').innerText.replace('Купить: ', '');
+      alert(`🎉 Курс "${title}" успешно оплачен!`);
+      closeModal('buyModal');
+      this.reset();
+    });
+
+    // Закрытие модалок по клику на × или вне окна
+    document.querySelectorAll('.close').forEach(el => {
+      el.addEventListener('click', () => {
+        el.closest('.modal').style.display = 'none';
+      });
+    });
+
+    window.onclick = function(e) {
+      if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+      }
+    };
+
+    // Автовход при загрузке
+    window.addEventListener('load', () => {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (user) {
+        document.getElementById('userName').textContent = user.name;
+        document.getElementById('userEmail').textContent = user.email;
+        document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+        document.getElementById('profileLink').style.display = 'inline-block';
+        document.querySelector('nav a:last-child').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
